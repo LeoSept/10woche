@@ -1,0 +1,5 @@
+rootProject.name = '10woche'
+
+include ':zugang'
+
+project(':zugang').projectDir = file('woche10-zugang-LeoSept')
