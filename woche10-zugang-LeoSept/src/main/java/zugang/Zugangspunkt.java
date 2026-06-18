@@ -16,7 +16,7 @@ import zugang.scanner.Scanner;
 
 public class Zugangspunkt {
 
-  private final Map<Id, Person> personenImBereich = new HashMap<>();
+  private Map<Id, Person> personenImBereich = new HashMap<>();
 
   private final Netzwerk net;
   private final Scanner scanner;
@@ -77,6 +77,13 @@ public class Zugangspunkt {
     } finally {
       net.releaseLock();
     }
+  }
+
+  public void testProcessEnter() {
+    processEnter();
+  }
+  public void setPersonenImBereich(Map<Id, Person> personenImBereich) {
+    this.personenImBereich = personenImBereich;
   }
 
   private void processEnter() {
