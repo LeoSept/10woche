@@ -16,7 +16,7 @@ import zugang.scanner.Scanner;
 
 public class Zugangspunkt {
 
-  private Map<Id, Person> personenImBereich = new HashMap<>();
+  private final Map<Id, Person> personenImBereich = new HashMap<>();
 
   private final Netzwerk net;
   private final Scanner scanner;
@@ -83,7 +83,8 @@ public class Zugangspunkt {
     processEnter();
   }
   public void setPersonenImBereich(Map<Id, Person> personenImBereich) {
-    this.personenImBereich = personenImBereich;
+    this.personenImBereich.clear();
+    this.personenImBereich.putAll(personenImBereich);
   }
 
   private void processEnter() {
@@ -106,7 +107,7 @@ public class Zugangspunkt {
 
     Person person = optinalPerson.get();
 
-    if (!person.biometricMatch(scanner.getScannedBiometricData()) ||
+    if (!person.biometricMatch(scanner.getScannedBiometricData()) |
         personenImBereich.containsKey(person.id())) {
       scanner.sendAlert();
       return;
